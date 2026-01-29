@@ -25,15 +25,15 @@ ScriptAlias /xymon-msg "/home/staf/xymon-server/server/bin/xymoncgimsg.cgi"
 * Add users to `/home/staf/xymon-server/server/etc/clienthtpasswd` with the command `htpasswd`
 
 ## Client changes
-* Add the following variables to `etc/xymonclient.cfg`
+* Verify the following variables to `etc/xymonclient.cfg`
 ~~~
 XYMONMSGURL="/xymon-msg"
 XYMONMSGURLPROTO="https"
 XYMONMSGURLPORT="443"
 ~~~
 * Add the credentials added to `clienthtpasswd` also to `etc/curl.cfg` and `etc/wget.cfg`
-   * The installation is prefilled with `client:client`
-* IF you have a valid SSL certificate for you xymon server, you can remove `insecure` and `check_certificate=off` 
+   * This is default prefilled with `client:client`
+* **IF** you have a valid SSL certificate for you xymon server, you can remove `insecure` and `check_certificate=off` 
 * Use `xymon-curl.sh` or `xymon-wget.sh` as dropin replacement for the `xymon` binary
    * The script `ext/configure.sh` can be used to automate this. Execute it with the correct environment: `./bin/xymoncmd ./ext/configure.sh`:
      * it will search for curl or wget and test the connection
