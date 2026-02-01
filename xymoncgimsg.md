@@ -13,7 +13,7 @@ The benefit is encryption if you use https. And you can specify a username/passw
 ## Apache2 integratie
 * Enable the needed modules
    * `sudo a2enmod auth_basic authn_file authz_core cgi alias`
-* Add this to you apache coniguration files:
+* Add this to you apache configuration files:
    * `Include /home/staf/xymon-server/server/etc/xymon-apache.conf`
 
 * Relevant lines in `/etc/apache2/sites-enabled/`:
