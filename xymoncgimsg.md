@@ -11,13 +11,22 @@ Internally the transport is done on the traditional 1984 port.
 The benefit is encryption if you use https. And you can specify a username/password for extra security.
 
 ## Apache2 integratie
-* Configure xymoncgimsg.cgi as URL `/xymon-msg` so it can be used by the client. Changes to `etc/xymon-apache.conf`:
+* Enable the needed modules
+   * `sudo a2enmod auth_basic authn_file authz_core cgi alias`
+* Add this to you apache coniguration files:
+   * `Include /home/staf/xymon-server/server/etc/xymon-apache.conf`
+
+* Relevant lines in `/etc/apache2/sites-enabled/`:
 ~~~
-ScriptAlias /xymon-msg "/home/staf/xymon-server/server/bin/xymoncgimsg.cgi"
-<Location "/home/staf/xymon-server/server/bin/xymoncgimsg.cgi">
+# Make /xymon-msg available as alias for the script
+ScriptAlias /xymon-msg "/home/xymon/server/bin/xymoncgimsg.cgi"
+<Location "/home/xymon/server/bin/xymoncgimsg.cgi">
+   # Allow execution of scripts
    Options ExecCGI
+   # Configure username & password
    AuthType Basic
    AuthName "Xymon Monitoring Client"
+   # File for username & password
    AuthUserFile "/home/staf/xymon-server/server/etc/clienthtpasswd"
    Require valid-user
 </Location>
@@ -25,7 +34,7 @@ ScriptAlias /xymon-msg "/home/staf/xymon-server/server/bin/xymoncgimsg.cgi"
 * Add users to `/home/staf/xymon-server/server/etc/clienthtpasswd` with the command `htpasswd`
 
 ## Client changes
-* Verify the following variables to `etc/xymonclient.cfg`
+* Verify or add the following variables to `etc/xymonclient.cfg`
 ~~~
 XYMONMSGURL="/xymon-msg"
 XYMONMSGURLPROTO="https"
